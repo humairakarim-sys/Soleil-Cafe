@@ -36,3 +36,69 @@ themeBtn.addEventListener("click", function () {
         themeBtn.setAttribute("aria-pressed", "false");
     }
 });
+
+// Part C: Menu cards
+
+const tourList = document.querySelector("#tourList");
+const savedCount = document.querySelector("#savedCount");
+const count = document.querySelector("#count");
+
+// Show the price
+function priceLabel(price) {
+    if (price === 0) {
+        return "Free";
+    } else if (price < 5) {
+        return "Under $5";
+    } else {
+        return "$" + price;
+    }
+}
+
+// Create a menu card
+function cardHTML(item) {
+    return `
+        <div class="col-12 md:col-6 lg:col-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="card-title">${item.title}</h2>
+                    <p>${item.category}</p>
+                    <p>${priceLabel(item.price)}</p>
+
+                    <button type="button"
+                        class="btn-solid theme-primary save-btn"
+                        data-id="${item.id}"
+                        aria-pressed="false">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Display the menu items
+tourList.innerHTML = items.map(cardHTML).join("");
+
+count.textContent = `${items.length} menu items`;
+
+// Save and unsave items
+tourList.addEventListener("click", function (event) {
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+        return;
+    }
+
+    button.classList.toggle("is-saved");
+
+    if (button.classList.contains("is-saved")) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+    }
+
+    savedCount.textContent =
+        tourList.querySelectorAll(".is-saved").length;
+});
